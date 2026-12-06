@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path="GitReleaseManager.yaml" />
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
     <File Path="build" />
@@ -19,6 +20,7 @@
   </Folder>
   <Folder Name="/Solution Items/.github/workflows/">
     <File Path=".github/workflows/NUnit.Common.CI.yml" />
+    <File Path=".github/workflows/Release.yml" />
   </Folder>
   <Project Path="src/NUnitCommon/nunit.common.tests/nunit.common.tests.csproj" />
   <Project Path="src/NUnitCommon/nunit.common/nunit.common.csproj" />
