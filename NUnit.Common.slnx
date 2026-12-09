@@ -19,7 +19,7 @@
     <File Path=".config/dotnet-tools.json" />
   </Folder>
   <Folder Name="/Solution Items/.github/workflows/">
-    <File Path=".github/workflows/NUnit.Common.CI.yml" />
+    <File Path=".github/workflows/CI.yml" />
     <File Path=".github/workflows/Release.yml" />
   </Folder>
   <Project Path="src/NUnitCommon/nunit.common.tests/nunit.common.tests.csproj" />

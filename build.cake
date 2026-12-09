@@ -23,7 +23,7 @@ BuildSettings.Packages.Add(new NuGetPackage(
         HasFile("LICENSE.txt"),
         HasDirectory("lib/net462").WithFile("nunit.common.dll"),
         HasDirectory("lib/netstandard2.0").WithFile("nunit.common.dll"),
-        HasDependency("NUnit.Engine.Api").LatestDevBuild
+        HasDependency("NUnit.Engine.Api")
     },
     symbols: new PackageCheck[]
     {
