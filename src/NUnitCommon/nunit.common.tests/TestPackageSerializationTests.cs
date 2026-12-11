@@ -160,7 +160,10 @@ namespace NUnit.Engine.Internal
                 yield return new TestCaseData(SettingDefinitions.RequestedAgentType, "InProcess", null).SetName("{m}_RequestedAgentType");
                 yield return new TestCaseData(SettingDefinitions.SelectedAgentType, "LocalProcess", null).SetName("{m}_SelectedAgentType");
                 yield return new TestCaseData(SettingDefinitions.RunAsX86, true, null).SetName("{m}_RunAsX86");
+                // Obsolete, but clients may still send it until it's removed in 5.0.
+#pragma warning disable CS0618
                 yield return new TestCaseData(SettingDefinitions.DisposeRunners, true, null).SetName("{m}_DisposeRunners");
+#pragma warning restore CS0618
                 yield return new TestCaseData(SettingDefinitions.ShadowCopyFiles, true, null).SetName("{m}_ShadowCopyFiles");
                 yield return new TestCaseData(SettingDefinitions.LoadUserProfile, true, null).SetName("{m}_LoadUserProfile");
                 yield return new TestCaseData(SettingDefinitions.SkipNonTestAssemblies, true, null).SetName("{m}_SkipNonTestAssemblies");
@@ -169,7 +172,6 @@ namespace NUnit.Engine.Internal
                 yield return new TestCaseData(SettingDefinitions.WorkDirectory, "WORK", null).SetName("{m}_WorkDirectory");
                 yield return new TestCaseData(SettingDefinitions.ImageRuntimeVersion, "1.2.3", null).SetName("{m}_ImageRuntimeVersion");
                 yield return new TestCaseData(SettingDefinitions.ImageRequiresX86, true, null).SetName("{m}_ImageRequiresX86");
-                yield return new TestCaseData(SettingDefinitions.DisposeRunners, true, null).SetName("{m}_DisposeRunners");
                 yield return new TestCaseData(SettingDefinitions.ImageTargetFrameworkName, "TARGET", null).SetName("{m}_ImageTargetFrameworkName");
                 yield return new TestCaseData(SettingDefinitions.DefaultTimeout, 5000, null).SetName("{m}_DefaultTimeout");
                 yield return new TestCaseData(SettingDefinitions.DefaultCulture, "EN-us", null).SetName("{m}_DefaultCulture");
