@@ -29,7 +29,7 @@ namespace NUnit.Engine.Communication.Protocols
         /// <summary>
         /// Maximum length of a message.
         /// </summary>
-        private const int MAX_MESSAGE_LENGTH = 128 * 1024 * 1024; //128 Megabytes.
+        private const int MAX_MESSAGE_LENGTH = 1024 * 1024 * 1024; //1 Gigabyte.
 
         /// <summary>
         /// This MemoryStream object is used to collect receiving bytes to build messages.
