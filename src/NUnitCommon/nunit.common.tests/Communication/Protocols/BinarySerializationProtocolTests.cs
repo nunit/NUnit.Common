@@ -112,6 +112,35 @@ namespace NUnit.Engine.Communication.Protocols
                 Assert.That(received[i].Code, Is.EqualTo(commands[i]));
         }
 
+        [Test]
+        public void LargeMessageCanBeSent()
+        {
+            // The result of a big test run with a lot of output may be hundreds of megabytes
+            const int LENGTH = 129 * 1024 * 1024;
+
+            var bytes = _wireProtocol.Encode(new TestEngineMessage(MessageCode.CommandResult, new string('x', LENGTH)));
+
+            Assert.That(bytes.Length, Is.EqualTo(LENGTH + 8));
+        }
+
+        [Test]
+        public void LargeMessageCanBeReceived()
+        {
+            // Only the length is sent, so there is no complete message yet
+            var length = new byte[] { 0x20, 0, 0, 0 }; // 512 MB
+
+            Assert.That(new BinarySerializationProtocol().Decode(length), Is.Empty);
+        }
+
+        [Test]
+        public void MessageOverTheLimitIsRejected()
+        {
+            var length = new byte[] { 0x40, 0, 0, 1 }; // 1 GB + 1 byte
+
+            Assert.That(() => new BinarySerializationProtocol().Decode(length),
+                Throws.Exception.With.Message.Contains("too big"));
+        }
+
         private static void ComparePackages(TestPackage newPackage, TestPackage oldPackage)
         {
             Assert.Multiple(() =>
