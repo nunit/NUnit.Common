@@ -105,6 +105,28 @@ namespace NUnit.Common
             Assert.That(best!.PackageVersion, Is.EqualTo("9.0.0"));
         }
 
+        [Test]
+        public void SelectsNextMajorWhenRequestedMinorIsUnavailable()
+        {
+            foreach (string version in new[] { "3.1.32", "6.0.36", "8.0.34", "9.0.23" })
+                AddRuntime(RuntimeName, version);
+            var runtimes = DotNet.GetAllRuntimes(_root).ToArray();
+
+            Assert.That(DotNet.FindBestRuntime(new Version(3, 2, 0), runtimes, out var best), Is.True);
+            Assert.That(best!.PackageVersion, Is.EqualTo("6.0.36"));
+        }
+
+        [Test]
+        public void SkipsSameMajorWithLowerMinor()
+        {
+            foreach (string version in new[] { "3.1.32", "6.0.36", "8.0.34", "9.0.23" })
+                AddRuntime(RuntimeName, version);
+            var runtimes = DotNet.GetAllRuntimes(_root).ToArray();
+
+            Assert.That(DotNet.FindBestRuntime(new Version(8, 1, 0), runtimes, out var best), Is.True);
+            Assert.That(best!.PackageVersion, Is.EqualTo("9.0.23"));
+        }
+
         [TestCase(null)]
         [TestCase("")]
         public void UnsetOrEmptyOverrideUsesNormalInstallation(string? configuredRoot)
